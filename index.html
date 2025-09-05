@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipkart Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+
+    body {
+      background: #f1f3f6;
+    }
+    a{
+            text-decoration: none;
+         }
+
+    /* Header */
+    header {
+  background: white;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: blue;
+  margin-bottom: 5px;
+  height: 80px;  
+  gap: 30px;
+}
+
+
+    .header .logo img {
+      width: 200px;
+    }
+    .header select{
+        border: none;
+            font-weight: bold;
+    }
+
+    .search-box {
+      width: 40%;
+      padding: 8px;
+      border-color:none;
+      border-radius: 2px;
+      outline: none;
+    }
+
+    .login-btn {
+      display: flex;          /* ✅ Put image + text in one line */
+  align-items: center;    /* ✅ Align vertically in center */
+  gap: 10px;  
+  background: white;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #0d1721;
+}
+.login-btn img {
+  width: 30px;   /* keep icon small */
+  height: 24px;
+}
+
+.cart {
+  display: flex;          /* ✅ puts image + text in one line */
+  align-items: center;    /* ✅ vertically centered */
+  gap: 10px;  
+  color: #172337;
+  font-size: 18px;
+}
+.seller {
+   display: flex;          /* ✅ puts image + text in one line */
+  align-items: center;    /* ✅ vertically centered */
+  gap: 10px;  
+  color:black;
+  font-size: 18px;
+}
+.seller img {
+  width: 30px;   /* adjust as needed */
+  height: 24px;
+}
+
+    /* Navbar */
+    .navbar {
+      background: #fff;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;   /* ✅ stick */
+           
+    }
+
+    .navbar div {
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .navbar img {
+      width: 64px;
+      display: block;
+      margin: 0 auto 5px;
+    }
+
+    /* Banner */
+    
+      .banner {
+  position: relative;
+  width: 95%;
+  height: 300px;
+  margin: 20px auto;
+  overflow: hidden;       /* hides extra parts */
+  border-radius: 8px;
+}
+
+.slider {
+  display: flex;
+  width: 300%;            /* 3 images → 300% */
+  animation: slide 50s infinite  ease-in-out; /* loop animation */
+}
+
+.slider img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 5px;
+}
+
+/* Keyframes for sliding */
+@keyframes slide {
+  0%   { transform: translateX(0); }
+  33%  { transform: translateX(-100%); }
+  66%  { transform: translateX(-200%); }
+  100% { transform: translateX(0); }
+}
+
+    
+  
+
+
+    /* Product Section */
+    .section {
+      background: #fff;
+      font-size: 20px;
+      margin: 20px;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .section h2 {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .products {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+    }
+
+    .product-card {
+      flex: 0 0 180px;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid #eee;
+      border-radius: 5px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .product-card img {
+      width: 50%;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .product-card h3 {
+      font-size: 16px;
+      margin: 8px 0;
+    }
+
+    .product-card p {
+      color: green;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .about-flipkart {
+  background:lightgray;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.about-flipkart h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #172337;
+}
+
+    
+
+    /* Footer */
+    .footer {
+      background: #172337;
+      color: white;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .footer h4 {
+      margin-bottom: 10px;
+    }
+
+    .footer a {
+      display: block;
+      color: #ccc;
+      font-size: 14px;
+      margin: 5px 0;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: white;
+    }
+
+    .bottom-bar {
+      background: #0d1721;
+      color: #ccc;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/fkheaderlogo_exploreplus-44005d.svg" alt="Flipkart Logo">
+    </div>
+    <input type="text" placeholder="Search for products, brands and more" class="search-box">
+    <button class="login-btn">
+      
+      <a href="">
+        <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/profile-52e0dc.svg" alt="">
+    
+        </a>
+      <div class="cart">
+        <a href="">
+          <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/header_cart-eed150.svg" alt="">
+        </a> Cart</div>
+      <div class="seller">
+        <a href="">
+        <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/Store-9eeae2.svg" alt="">
+        </a>Become a seller</div>
+    
+    <div class="">
+      <a href="">
+        <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/header_3verticalDots-ea7819.svg" alt="">
+      </a>
+    </div>
+    </div>
+    
+  </header>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div>
+      <img src="https://rukminim1.flixcart.com/fk-p-flap/64/64/image/e00302d428f5c7be.png?q=100" alt="">
+      Minutes
+    </div>
+    <div>
+      <img src="https://rukminim1.flixcart.com/fk-p-flap/64/64/image/5f2ee7f883cdb774.png?q=100" alt="">
+      Mobiles
+    </div>
+    <div>
+      <img src="https://rukminim1.flixcart.com/fk-p-flap/64/64/image/e90944802d996756.jpg?q=100" alt="">
+      Appliances
+    </div>
+    <div>
+      <img src="https://rukminim1.flixcart.com/fk-p-flap/64/64/image/3c647c2e0d937dc5.png?q=100" alt="">
+      Flights
+    </div>
+    <div>
+      <img src="https://rukminim1.flixcart.com/fk-p-flap/64/64/image/e730a834ad950bae.png?q=100" alt="">
+      Grocery
+    </div>
+    <div>
+      <img src="https://rukminim1.flixcart.com/fk-p-flap/64/64/image/e90944802d996756.jpg?q=100" alt="">
+      Tv&Appliances
+    </div>
+
+  </nav>
+
+  <!-- Banner -->
+  <!-- Banner -->
+<section class="banner">
+  <div class="slider">
+    <img src="https://rukminim1.flixcart.com/fk-p-flap/3240/540/image/705dfcfcdffd2671.jpg?q=60" alt="Sale 1">
+    <img src="https://rukminim1.flixcart.com/fk-p-flap/3240/540/image/1338bd4fc60390d8.jpg?q=60" alt="Sale 2">
+    <img src="https://rukminim1.flixcart.com/fk-p-flap/3240/540/image/83a7a3739c82d586.jpeg?q=60" alt="Sale 3">
+    <img src="https://rukminim1.flixcart.com/fk-p-flap/3240/540/image/076c4f2ee87225d7.jpg?q=60" alt="sale 4">
+    </div>
+</section>
+
+
+  <!-- Product Sections -->
+  <section class="section">
+    <h2>Best Deals on Electronics</h2>
+    <div class="products">
+      <div class="product-card">
+        <img src="https://rukminim1.flixcart.com/image/240/240/l58iaa80/headphone/k/z/m/nord-buds-ce-oneplus-original-imagfyk4hyvgg6ze.jpeg?q=60" alt="">
+          <h3>Buds</h3>
+        <p>₹12,999</p>
+       </div>
+
+      <div class="product-card">
+        <img src="https://p2-ofp.static.pub//fes/cms/2024/07/17/109vq5fdalv01w5jsu6vh35ncnk5jn890135.png" alt="">
+        <h3>Laptop</h3>
+        <p>₹39,999</p>
+      </div>
+      <div class="product-card">
+        <img src="https://www.technodg.com/photogallery/photos/how-smartwatches-has-make-our-life-easier.jpg" alt="">
+        <h3>Smartwatch</h3>
+        <p>₹4,999</p>
+      </div>
+      <div class="product-card">
+        <img src="https://i5.walmartimages.com/asr/bd95b4b5-dc5a-4461-ae53-e5cf09ea567b.b3c20f53103c70fe5f710cfbcc83a878.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF" alt="">
+        <h3>Headphones</h3>
+        <p>₹1,499</p>
+      </div>
+      <div class="product-card">
+        <img src="https://rukminim1.flixcart.com/image/240/240/xif0q/monitor/c/n/8/-original-imahf4rbgwtzquxh.jpeg?q=60" alt="">
+        <h3>Monitors</h3>
+        <p>3,499</p>
+      </div>
+      <div class="product-card">
+        <img src="https://rukminim1.flixcart.com/image/240/240/xif0q/smartwatch/5/v/s/-original-imagxrhetgfuebnn.jpeg?q=60" alt="">
+        <h3>Fasttrack Smartwatch</h3>
+        <p>2,999</p>
+      </div>
+      <div class="product-card">
+        <img src="https://rukminim1.flixcart.com/image/240/240/xif0q/projector/q/7/6/i9-pro-10-ei9027-led-projector-egate-original-imah5e3bggu5qcgp.jpeg?q=60" alt="">
+        <h3>Projectors</h3>
+        <p>6,399</p>
+      </div>
+      
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Trending Fashion</h2>
+    <div class="products">
+      <div class="product-card">
+        <img src="https://img.lazcdn.com/g/p/81a9b4c1893cd07137a51deefa7831b2.jpg_720x720q80.jpg" alt="">
+        
+        <h3>T-Shirt</h3>
+        <p>₹499</p>
+      </div>
+      <div class="product-card">
+        <img src="https://cdn.shopify.com/s/files/1/0670/5578/0143/files/SS24_SHIRTS_FEB_HERO_COMBO_1_1.jpg?v=1711088101" alt="">
+        <h3>Jeans</h3>
+        <p>₹999</p>
+      </div>
+      
+      <div class="product-card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.bo7hY_HbA4PAGtQcI1w5JAHaHa?pid=Api&P=0&h=180" alt="">
+        <h3>Watch</h3>
+        <p>₹1,999</p>
+      </div>
+      <div class="product-card">
+        <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/watch/g/r/f/1-led-watch-combo-digital-watch-for-boys-56-girls-renzy-boys-original-imagjwk4hbggvbur.jpeg?q=60" alt="">
+        <h3>Wrist Watch</h3>
+        <p>5,999</p>
+      </div>
+      <div class="product-card">
+        <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/sari/p/u/8/free-gold-yellow-saree-hesika-unstitched-original-imahdq2hb9afh42h.jpeg?q=60" alt="">
+        <h3>Women Sarees</h3>
+        <p>2,999</p>
+      </div>
+      <div class="product-card">
+        <img src="https://rukminim1.flixcart.com/image/420/420/xif0q/trimmer/1/l/p/1-10-mm-t-blade-hair-clippr-waterproof-trimmer-90-min-stainless-original-imagn9xmrjfzfkyn.jpeg?q=60" alt="">
+        <h3>Timmer</h3>
+        <p>1,999</p>
+      </div>
+      <div class="product-card">
+    <img src="https://rukminim1.flixcart.com/image/420/420/xif0q/hair-dryer/i/8/l/voluminous-waves-kit-add-body-and-bounce-voluminous-waves-kit-original-imahay4gzzvwzzpt.jpeg?q=60" alt="">
+        <h3>Hair dyres</h3>
+        <p>999</p>
+      </div>
+    </div>
+  </section>
+  <section class="about-flipkart">
+  <h2>About Flipkart</h2>
+  <p>
+    Flipkart is one of India’s leading e-commerce platforms, offering a wide range of products 
+    from electronics, fashion, home essentials, groceries, and more. With secure payments, 
+    quick delivery, and top-notch customer service, Flipkart has become the go-to destination 
+    for millions of shoppers. 
+    </p>
+</section>
+
+
+    <!-- Footer -->
+  <footer>
+    <div class="footer">
+      <div>
+        <h4>About</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#">Payments</a>
+        <a href="#">Shipping</a>
+        <a href="#">Cancellation</a>
+      </div>
+      <div>
+        <h4>Policy</h4>
+        <a href="#">Return Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Security</a>
+      </div>
+      <div>
+        <h4>Social</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      © 2025 Flipkart Clone | Made with ❤️ using HTML & CSS
+    </div>
+  </footer>
+
+</body>
+</html>
